@@ -17,7 +17,7 @@ import markdown
 import webbrowser
 
 # ==========================================
-# PALETA DE COLORES Y TIPOGRAFÍA (Apple Style)
+# Paleta de colores y tipografía
 # ==========================================
 BG_COLOR = "#FCE4EC"  # Rosa pastel muy suave
 PRIMARY_COLOR = "#B39DDB" # Morado pastel
