@@ -218,7 +218,7 @@ def exportar_pdf(data, params, filename="Reporte_Benchmarking.pdf"):
 
     # Interpretación de velocidad
     if params.get("insight_speed"):
-        elements.append(Paragraph(f"⏱ {params['insight_speed']}", insight_style))
+        elements.append(Paragraph(f"{params['insight_speed']}", insight_style))
 
     # Insight pedagógico
     if params.get("insight_cost"):

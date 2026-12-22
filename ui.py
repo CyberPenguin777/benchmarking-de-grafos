@@ -1377,7 +1377,7 @@ class BenchmarkingUI(ctk.CTk):
             winner = "Dijkstra" if t_d < t_b else "Bellman-Ford"
             diff = abs(t_d - t_b)
             perc = (diff / max(t_d, t_b)) * 100
-            self.lbl_interpretation.configure(text=f"✨ {winner} fue un {perc:.1f}% más rápido en este escenario")
+            self.lbl_interpretation.configure(text=f"{winner} fue un {perc:.1f}% más rápido en este escenario")
         else:
             self.lbl_interpretation.configure(text="")
 
@@ -1415,16 +1415,16 @@ class BenchmarkingUI(ctk.CTk):
 
         # Insight automático pedagógico (Explica el PORQUÉ de los resultados)
         if has_cycle:
-            insight = "⚠️ Ciclo negativo: Dijkstra es inválido. Bellman-Ford detectó la anomalía."
+            insight = "Ciclo negativo: Dijkstra es inválido. Bellman-Ford detectó la anomalía."
             color_i = ERROR_COLOR
         elif abs(d_val_num - bf_val_num) > 0.1 and self.has_negativos():
-            insight = "⚠️ Pesos negativos: Dijkstra perdió precisión. Bellman-Ford es el resultado real."
+            insight = "Pesos negativos: Dijkstra perdió precisión. Bellman-Ford es el resultado real."
             color_i = "#FF8F00" # Naranja de advertencia
         elif d_val_num == bf_val_num and d_val_num != float('inf'):
-            insight = f"✅ Consistencia: Ambos algoritmos coinciden. {winner} fue más rápido."
+            insight = f"Consistencia: Ambos algoritmos coinciden. {winner} fue más rápido."
             color_i = SUCCESS_COLOR
         else:
-            insight = "ℹ️ Bellman-Ford es preferible para validar grafos con pesos negativos."
+            insight = "Bellman-Ford es preferible para validar grafos con pesos negativos."
             color_i = SECONDARY_COLOR
 
         self.lbl_cost_insight.configure(text=insight, text_color=color_i)
@@ -1641,7 +1641,7 @@ class BenchmarkingUI(ctk.CTk):
         self.lbl_iny_total.configure(text=f"Inyecciones: {self.inyecciones['negativos']} negativos | {self.inyecciones['ciclos']} ciclos")
         self.actualizar_lienzo()
         self.actualizar_tabla_desde_grafo() # Refrescar monitor
-        self.lbl_status_iny.configure(text=f"✅ +{qty} peso(s) negativos inyectados", text_color="#B8860B")
+        self.lbl_status_iny.configure(text=f"+{qty} peso(s) negativos inyectados", text_color="#B8860B")
         self.lbl_status_iny.pack(side="bottom", pady=(5, 10))
         # Bloquear edición tras inyectar para fijar el valor
         self.entry_qty_neg.configure(state="readonly")
@@ -1664,7 +1664,7 @@ class BenchmarkingUI(ctk.CTk):
         self.lbl_iny_total.configure(text=f"Inyecciones: {self.inyecciones['negativos']} negativos | {self.inyecciones['ciclos']} ciclos")
         self.actualizar_lienzo()
         self.actualizar_tabla_desde_grafo() # Refrescar monitor
-        self.lbl_status_iny.configure(text=f"✅ +{qty} ciclo(s) negativos inyectados", text_color=ERROR_COLOR)
+        self.lbl_status_iny.configure(text=f"+{qty} ciclo(s) negativos inyectados", text_color=ERROR_COLOR)
         self.lbl_status_iny.pack(side="bottom", pady=(5, 10))
         # Bloquear edición tras inyectar para fijar el valor
         self.entry_qty_ciclo.configure(state="readonly")
@@ -1685,7 +1685,7 @@ class BenchmarkingUI(ctk.CTk):
         
         self.actualizar_lienzo()
         self.actualizar_tabla_desde_grafo()
-        self.lbl_status_iny.configure(text="🧹 Pesos restaurados a valores positivos", text_color="#666")
+        self.lbl_status_iny.configure(text="Pesos restaurados a valores positivos", text_color="#666")
         self.after(3000, lambda: self.lbl_status_iny.configure(text=""))
 
     def confirmar_grafo(self): 
