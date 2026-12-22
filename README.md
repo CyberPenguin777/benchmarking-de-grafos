@@ -2,6 +2,8 @@
 
 ¿Cuánto tiempo y memoria cuesta encontrar una ruta en una red grande? La aplicación compara Dijkstra con una variante de Bellman-Ford que usa una cola de vértices pendientes (SPFA). El tamaño de la red y la cantidad de conexiones influyen en el costo de cada cálculo.
 
+![Panel de comparación de rutas](Manual/img/imagen2.png)
+
 ## Ejecución local
 
 Usa Python 3 con Tkinter. Desde la raíz del proyecto ejecuta lo siguiente.
