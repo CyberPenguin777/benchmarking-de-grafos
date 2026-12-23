@@ -228,7 +228,7 @@ def exportar_pdf(data, params, filename="Reporte_Benchmarking.pdf"):
     # ── FOOTER ───────────────────────────────────────────────────────────────
     elements.append(HRFlowable(width="100%", thickness=0.5, color=C_PRIMARY, spaceBefore=14, spaceAfter=6))
     elements.append(Paragraph(
-        "Plataforma de benchmarking: Dijkstra versus Bellman-Ford  ·  Proyecto Integrador — Lenguajes y Autómatas II",
+        "Dijkstra y Bellman-Ford<br/>Proyecto integrador de Lenguajes y Autómatas II",
         footer_style
     ))
 

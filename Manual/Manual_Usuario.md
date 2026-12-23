@@ -2,13 +2,21 @@
 
 # Manual de usuario de la plataforma de rutas mínimas
 
-Ingeniería en Sistemas Computacionales · 6.º C
-Lenguajes y Autómatas II · Unidad 3, optimización
+Ingeniería en Sistemas Computacionales
+
+6.º C
+
+Lenguajes y Autómatas II
+
+Unidad 3, optimización
 
 **Equipo:** Pedro Antonio Cauich Pat, Brenda Argelia Chan Xooc, Gabriel Danneshe Corona Noh y Karla Cristina Pat Canche.
 
 **Docente:** M.M.D. José Leonel Pech May
-6 de mayo de 2026 · [Repositorio del proyecto](https://github.com/CyberPenguin777/benchmarking-de-grafos)
+
+6 de mayo de 2026
+
+[Repositorio del proyecto](https://github.com/CyberPenguin777/benchmarking-de-grafos)
 
 ---
 

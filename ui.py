@@ -1072,7 +1072,7 @@ class BenchmarkingUI(ctk.CTk):
         
         # Historial compacto
         neg, cic = self.inyecciones.get("negativos", 0), self.inyecciones.get("ciclos", 0)
-        self.lbl_history_compact.configure(text=f"Inyección: {neg} peso(s) negativos · {cic} ciclo(s) detectados")
+        self.lbl_history_compact.configure(text=f"Inyección: {neg} peso(s) negativos\n{cic} ciclo(s) detectados")
 
         self.update_idletasks()
         
