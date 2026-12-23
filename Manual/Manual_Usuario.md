@@ -1,391 +1,129 @@
-<div style="text-align: center; margin-bottom: 15px;">
-    <img src="img/logo.png" style="width: 100%; max-width: 800px; height: auto;" alt="Banner Institucional">
-</div>
+![Instituto Tecnológico Superior de Valladolid](img/logo.png)
 
-# Manual de usuario: plataforma de benchmarking de algoritmos de rutas más cortas
+# Manual de usuario de la plataforma de rutas mínimas
 
-Ingeniería en Sistemas Computacionales
+Ingeniería en Sistemas Computacionales · 6.º C
+Lenguajes y Autómatas II · Unidad 3, optimización
 
-**Grupo:** 6° "C".
+**Equipo:** Pedro Antonio Cauich Pat, Brenda Argelia Chan Xooc, Gabriel Danneshe Corona Noh y Karla Cristina Pat Canche.
 
-**Asignatura:** Lenguajes y Autómatas II.
-
-**Tema 3:** Optimización.
-
-**Proyecto:** Desarrollo de un software de benchmarking.
-
-**Equipo de desarrollo:**
-
-*   Cauich Pat Pedro Antonio.
-*   Chan Xooc Brenda Argelia.
-*   Corona Noh Gabriel Danneshe.
-*   Pat Canche Karla Cristina.
-
-**Docente:** M.M.D. José Leonel Pech May.
-
-**Fecha de entrega:** 6 de mayo de 2026
-
-**Repositorio oficial:** [https://github.com/20pedro01/Sistema-de-benchmarking-de-grafos](https://github.com/20pedro01/Sistema-de-benchmarking-de-grafos)
+**Docente:** M.M.D. José Leonel Pech May
+6 de mayo de 2026 · [Repositorio del proyecto](https://github.com/CyberPenguin777/benchmarking-de-grafos)
 
 ---
 
-### [1. Índice general](#1-indice-general)
+## Cómo comparar dos rutas
 
-<div class="toc-list">
-<ul>
-    <li><a href="#1-indice-general">1. Índice general <span>2</span></a></li>
-    <li><a href="#2-indice-de-imagenes">2. Índice de imágenes <span>3</span></a></li>
-    <li><a href="#3-introduccion">3. Introducción <span>4</span></a></li>
-    <li><a href="#4-marco-teorico-algoritmos-de-ruta-mas-corta">4. Marco teórico (algoritmos de ruta más corta) <span>4</span></a>
-        <ul>
-            <li><a href="#41-algoritmo-de-dijkstra">4.1 Algoritmo de Dijkstra <span>4</span></a></li>
-            <li><a href="#42-algoritmo-de-bellman-ford-optimizacion-spfa">4.2 Algoritmo de Bellman-Ford (SPFA) <span>4</span></a></li>
-        </ul>
-    </li>
-    <li><a href="#5-justificacion-de-herramientas-de-medicion">5. Justificación de herramientas de medición <span>5</span></a></li>
-    <li><a href="#6-instalacion-y-ejecucion">6. Instalación y ejecución <span>5</span></a></li>
-    <li><a href="#7-guia-detallada-de-casos-de-uso">7. Guía detallada de casos de uso <span>6</span></a>
-        <ul>
-            <li><a href="#71-navegacion-inicial-y-bienvenida">7.1 Navegación inicial y bienvenida <span>6</span></a></li>
-            <li><a href="#72-configuracion-de-un-grafo-estandar">7.2 Configuración de un grafo estándar <span>7</span></a></li>
-            <li><a href="#73-inyeccion-de-pesos-negativos">7.3 Inyección de pesos negativos <span>7</span></a></li>
-            <li><a href="#74-inyeccion-y-deteccion-de-ciclos-negativos">7.4 Inyección y detección de ciclos <span>8</span></a></li>
-            <li><a href="#75-pruebas-de-estres-modo-masivo">7.5 Pruebas de estrés (modo masivo) <span>9</span></a></li>
-            <li><a href="#76-comparativa-y-analisis-de-resultados">7.6 Comparativa y análisis de resultados <span>10</span></a></li>
-            <li><a href="#77-exportacion-de-evidencia-tecnica">7.7 Exportación de evidencia técnica <span>10</span></a></li>
-        </ul>
-    </li>
-    <li><a href="#8-gestion-de-estados-de-la-interfaz">8. Gestión de estados de la interfaz <span>11</span></a></li>
-    <li><a href="#9-resultados-experimentales-y-analisis-de-escalabilidad">9. Resultados experimentales y análisis de escalabilidad <span>12</span></a>
-        <ul>
-            <li><a href="#91-escenario-micro-auditoria-visual">9.1 Escenario micro <span>13</span></a></li>
-            <li><a href="#92-escenario-macro-analisis-de-rutas-complejas">9.2 Escenario macro <span>13</span></a></li>
-            <li><a href="#93-escenario-stress-procesamiento-masivo">9.3 Escenario de stress <span>14</span></a></li>
-            <li><a href="#94-escenario-de-anomalia-deteccion-de-ciclos-y-pesos-negativos">9.4 Escenario de anomalía <span>14</span></a></li>
-            <li><a href="#95-escenario-de-ciclo-negativo-deteccion-de-anomalia-critica">9.5 Escenario de ciclo negativo <span>15</span></a></li>
-            <li><a href="#96-resumen-de-interpretacion-tecnica">9.6 Resumen de interpretación técnica <span>15</span></a></li>
-        </ul>
-    </li>
-    <li><a href="#10-conclusion">10. Conclusión <span>16</span></a></li>
-</ul>
-</div>
+Una entrega puede costar menos si pasa por un punto intermedio. Si el trayecto directo cuesta 9 y los dos tramos de la alternativa cuestan 3 y 4, la ruta más barata cuesta 7. En el grafo, cada punto es un nodo y cada tramo tiene un peso. La distancia que muestra el programa es la suma de los pesos.
 
----
+Dijkstra calcula distancias mínimas con pesos no negativos. La variante de Bellman-Ford que usa esta aplicación se llama SPFA. Mantiene en una cola los nodos cuyas distancias mejoraron y revisa sus conexiones pendientes. Admite pesos negativos, aunque un ciclo negativo puede impedir que exista un costo mínimo.
 
-<div class="page-break"></div>
+## Instalación
 
-### [2. Índice de imágenes](#1-indice-general)
+Usa Python 3 con Tkinter en Linux o macOS. El módulo de medición importa `resource`, que no está disponible en Python nativo para Windows. Abre una terminal en la carpeta que contiene `ui.py`.
 
-<div class="toc-list">
-<ul>
-    <li><a href="#img1">Imagen 1: consola de ejecución exitosa. <span>6</span></a></li>
-    <li><a href="#img2">Imagen 2: tarjeta de bienvenida y dashboard. <span>6</span></a></li>
-    <li><a href="#img3">Imagen 3: panel de configuración y validaciones. <span>7</span></a></li>
-    <li><a href="#img4">Imagen 4: visualización de grafo y tabla de adyacencia. <span>7</span></a></li>
-    <li><a href="#img5">Imagen 5: panel de inyectores dinámicos. <span>8</span></a></li>
-    <li><a href="#img6">Imagen 6: panel de resultados con alerta de ciclo detectado. <span>9</span></a></li>
-    <li><a href="#img7">Imagen 7: resultados de benchmark con anomalía detectada. <span>9</span></a></li>
-    <li><a href="#img8">Imagen 8: modo stress con lienzo oculto. <span>9</span></a></li>
-    <li><a href="#img9">Imagen 9: velocímetros de tiempo de ejecución. <span>10</span></a></li>
-    <li><a href="#img10">Imagen 10: comparativa de consumo de memoria. <span>10</span></a></li>
-    <li><a href="#img11">Imagen 11: guardado del reporte PDF. <span>11</span></a></li>
-    <li><a href="#img12">Imagen 12: visualización del reporte PDF. <span>11</span></a></li>
-    <li><a href="#img13">Imagen 13: ejemplo de transición de estados de la UI. <span>12</span></a></li>
-    <li><a href="#img14">Imagen 14: resultados en escala pequeña (micro). <span>13</span></a></li>
-    <li><a href="#img15">Imagen 15: resultados en escala mediana (macro). <span>13</span></a></li>
-    <li><a href="#img16">Imagen 16: resultados en escala masiva (stress). <span>14</span></a></li>
-    <li><a href="#img17">Imagen 17: comportamiento ante pesos negativos aislados <span>14</span></a></li>
-    <li><a href="#img18">Imagen 18: comportamiento ante un ciclo negativo. <span>15</span></a></li>
-</ul>
-</div>
-
----
-
----
-
-<div class="page-break"></div>
-
-### [3. Introducción](#1-indice-general)
-
-El presente manual describe el funcionamiento y la arquitectura de la plataforma de benchmarking de grafos. En el ámbito de la optimización y la ingeniería de software, el análisis empírico de algoritmos es fundamental para determinar cuál solución se adapta mejor a restricciones de tiempo y memoria en condiciones reales. Este software permite comparar dos enfoques clásicos para la búsqueda de rutas mínimas: Dijkstra y Bellman-Ford, evaluando no solo su velocidad, sino su robustez ante grafos complejos, pesos negativos y ciclos de ganancia infinita.
-
----
-
-### 4. Marco teórico (algoritmos de ruta más corta)
-
-#### [4.1 Algoritmo de Dijkstra](#1-indice-general)
-Ésta técnica voraz consiste en tomar la mejor decisión "local" en cada paso (el camino que parece más corto en ese preciso momento) con la esperanza de que estas decisiones lleven a la solución óptima global.
-
-*   **Funcionamiento:** utiliza una cola de prioridad para explorar siempre el nodo más cercano no visitado.
-*   **Complejidad:** *O*((V+E) log V) con colas de prioridad.
-*   **Limitación:** su enfoque miope ("voraz") le impide reconsiderar rutas una vez marcadas como definitivas, por lo que falla silenciosamente ante pesos negativos.
-
-#### [4.2 Algoritmo de Bellman-Ford (optimización SPFA)](#1-indice-general)
-Utiliza un enfoque de **programación dinámica**. Esta técnica consiste en resolver un problema complejo dividiéndolo en subproblemas más simples.
-
-*   **Funcionamiento:** el sistema implementa la variante **SPFA (Shortest Path Faster Algorithm)**, la cual utiliza una cola dinámica para procesar solo los nodos cuyas distancias han sido actualizadas.
-*   **Complejidad:** *O*(*k* × *E*) en promedio (donde *k* es una constante pequeña), lo que permite procesar 10 millones de nodos en segundos, superando ampliamente el *O*(*V* × *E*) tradicional.
-*   **Ventaja:** detecta **ciclos negativos** de forma ágil, informando que no existe una ruta mínima finita y deteniendo el proceso para evitar bucles infinitos.
-
----
-
-### [5. Justificación de herramientas de medición](#1-indice-general)
-
-Para asegurar la precisión académica del benchmark, se seleccionaron herramientas que permiten mediciones a bajo nivel:
-
-*   **Tiempo (time.perf_counter):** se utiliza esta función por su alta resolución (nanosegundos), ideal para medir latencias críticas en algoritmos de optimización.
-
-*   **Memoria (resource.ru_maxrss):** en lugar de *tracemalloc*, que rastrea cada objeto de Python, se utilizó RSS para medir la memoria física real (Resident Set Size) consumida por el proceso en el sistema operativo, ofreciendo una métrica de impacto real en el hardware.
-
-*   **Algoritmos (Motor Híbrido):** se implementó un sistema dual que utiliza **SciPy (C++)** para máxima velocidad en grafos estándar y un motor **SPFA optimizado** para garantizar que el benchmark sea escalable hasta 10 millones de nodos sin perder la capacidad de detección académica de anomalías.
-
----
-
-### [6. Instalación y ejecución](#1-indice-general)
-
-Para poner en marcha el sistema, siga estos pasos:
-
-1.  **Clonación del repositorio:**
-
-```bash
-git clone https://github.com/20pedro01/Sistema-de-benchmarking-de-grafos
-cd Sistema-de-benchmarking-de-grafos
-```
-
-2.  **Instalación de dependencias:**
-
-Asegúrese de tener Python 3.10+ instalado en su sistema y ejecute el siguiente comando en su terminal:
-
-```bash
-python3 -m pip install customtkinter networkx matplotlib scipy reportlab pillow
-```
-
-3.  **Ejecución del software:**
-
-Una vez instaladas las dependencias, inicie la aplicación con:
-
-```bash
+```sh
+python3 -m pip install customtkinter scipy numpy matplotlib Pillow reportlab networkx Markdown
 python3 ui.py
 ```
 
-<div id="img1"></div>
-> **[Imagen 1: consola de ejecución exitosa.](#2-indice-de-imagenes)** 
-> 
-> [![Imagen 1: consola de ejecución exitosa](img/imagen1.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: ventana de comandos mostrando el inicio correcto del sistema y la carga de módulos.*
+Si aparece `ModuleNotFoundError`, comprueba que instalaste los paquetes con el mismo intérprete que inicia la aplicación. El botón **Descargar manual de uso** abre esta guía en el navegador. Puedes imprimirla o guardarla en PDF.
 
+![Inicio de la aplicación desde la terminal](img/imagen1.png)
 
----
+![Pantalla de bienvenida y acceso al manual](img/imagen2.png)
 
-### 7. Guía detallada de casos de uso
+## Primera prueba
 
-#### [7.1 Navegación inicial y bienvenida](#1-indice-general)
-Al iniciar la aplicación, se presenta una tarjeta de bienvenida que resume las capacidades del sistema (visualización, modo stress, conectividad e inyectores). Desde aquí, el usuario puede acceder directamente a este manual.
+Escribe los siguientes valores en **Parámetros del grafo**.
 
-<div id="img2"></div>
-> **[Imagen 2: tarjeta de bienvenida y dashboard.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 2: tarjeta de bienvenida](img/imagen2.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: interfaz principal con el botón de descarga del manual de uso.*
+| Campo | Valor | Interpretación |
+| --- | --- | --- |
+| Nodos | 10 | Los identificadores van de 0 a 9. |
+| Densidad | 20 | Se solicita el 20 % de las conexiones dirigidas posibles. |
+| Nodo origen | 0 | Punto de partida. |
+| Nodo destino | 9 | Punto cuyo costo se comparará. |
 
+Pulsa **Generar grafo aleatorio**. Con diez nodos hay 90 conexiones dirigidas posibles si se excluyen los enlaces de un nodo consigo mismo. Una densidad del 20 % corresponde a 18 conexiones. La columna U indica el origen de una arista y V, su destino. Una conexión de 2 a 5 no implica que exista la de regreso.
 
-#### [7.2 Configuración de un grafo estándar](#1-indice-general)
-Para una auditoría visual, ingrese un número de nodos entre 10 y 20 y una densidad baja (menor a 30%). Al presionar "Generar", el sistema dibujará el grafo y mostrará su tabla de adyacencia.
+![Campos para definir el grafo](img/imagen3.png)
 
-> **Paso de confirmación:** tras la generación, es obligatorio presionar el botón **"Confirmar grafo"**. Este paso bloquea la configuración inicial y habilita las herramientas de inyección y el botón de ejecución del benchmark.
+![Vista del grafo generado](img/imagen4.png)
 
+Pulsa **Confirmar grafo** y luego **Ejecutar benchmark**. Compara primero la distancia final de ambos algoritmos. Con pesos positivos debería coincidir, aunque haya varios caminos de igual costo. Si vuelves a generar el grafo, los pesos pueden cambiar incluso con los mismos parámetros.
 
-<div id="img3"></div>
-> **[Imagen 3: panel de configuración y validaciones.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 3: panel de configuración](img/imagen3.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: entrada de parámetros con avisos de sugerencia para garantizar conectividad.*
+## Pesos negativos y ciclos
 
-<div id="img4"></div>
-> **[Imagen 4: visualización de grafo y tabla de adyacencia.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 4: grafo visualizable](img/imagen4.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: renderizado interactivo de un grafo pequeño con sus respectivos pesos.*
+Para estudiar una arista negativa, genera un grafo pequeño y usa **Inyectar negativo** antes de confirmar. Empieza con una sola modificación. El panel indica cuántas admite el grafo actual.
 
-#### [7.3 Inyección de pesos negativos](#1-indice-general)
-Este caso permite observar cómo los algoritmos reaccionan ante aristas que reducen el costo total del camino. El sistema calcula automáticamente un límite de inyección para no saturar la red.
+![Controles para cambiar pesos e introducir ciclos](img/imagen5.png)
 
-> **Consideraciones de fallo y rendimiento:**
->
-> *   **Rendimiento:** en grafos con muy pocos nodos (ej. 10 nodos), la diferencia de tiempo entre Dijkstra y Bellman-Ford puede ser mínima o incluso **Dijkstra puede resultar más lento** debido al sobrecosto inicial de gestionar la cola de prioridad frente a una simple relajación de aristas. Sin embargo, conforme aumenta el tamaño del grafo, la superioridad de Dijkstra se vuelve notoria y exponencial.
-> *   **Fallo condicional:** el hecho de inyectar pesos negativos o ciclos no garantiza un fallo inmediato en el resultado de Dijkstra. El fallo (inexactitud) solo ocurrirá si la ruta más corta calculada por el algoritmo pasa obligatoriamente por el área inyectada. Esto depende del tamaño del grafo, la cantidad de pesos inyectados y la topología resultante.
+Una arista negativa reduce el costo de un trayecto. Por sí sola no forma un ciclo. Si Dijkstra y SPFA coinciden en este caso, la coincidencia no garantiza que Dijkstra funcione con cualquier peso negativo.
 
->
-<div id="img5"></div>
-> **[Imagen 5: panel de inyectores dinámicos.](#2-indice-de-imagenes)** 
-> 
-> [![Imagen 5: panel de inyectores](img/imagen5.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: controles de inyección bloqueados hasta que se ingresa un valor válido.*
+Usa **Limpiar pesos inyectados** antes de probar **Inyectar ciclo**. Un ciclo de costo negativo permite reducir la suma en cada vuelta. Si se puede llegar a él desde el origen y luego continuar al destino, la ruta carece de un mínimo finito.
 
-#### [7.4 Inyección y detección de ciclos negativos](#1-indice-general)
-Al inyectar un ciclo negativo, el sistema realiza una validación lógica inmediata. Es importante destacar que la estructura visual del grafo y la tabla de adyacencia se mantienen íntegras para permitir la auditoría de los datos originales.
+![Aviso de ciclo negativo](img/imagen6.png)
 
-La detección de la anomalía se manifiesta a través de tres indicadores clave:
+![Resultados de una prueba con anomalías](img/imagen7.png)
 
-1.  **Indicadores de estado:** el botón de inyección y las etiquetas de estado confirman la operación realizada.
-2.  **Velocímetros de rendimiento:** el indicador de Bellman-Ford cambiará a color <span style="color: red; font-weight: bold;">rojo</span> si se detecta que el algoritmo se detuvo debido a un ciclo.
-3.  **Tarjeta de resultados:** se despliega una alerta en el panel de resultados indicando: *"ciclo negativo: Dijkstra es inválido. Bellman-Ford detectó la anomalía"*.
+## Grafos grandes
 
-<div id="img6"></div>
-> **[Imagen 6: panel de resultados con alerta de ciclo detectado.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 6: detección de ciclos](img/imagen6.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: el sistema informa la invalidez del cálculo de Dijkstra y la detección exitosa de Bellman-Ford.*
+El generador usa listas de adyacencia hasta 20 nodos con una densidad máxima del 30 %. Si se supera cualquiera de esos límites, utiliza una matriz dispersa que almacena las conexiones por filas. La interfaz puede ocultar la tabla de aristas para evitar dibujar una red demasiado grande.
 
-<div id="img7"></div>
-> **[Imagen 7: resultados de benchmark con anomalía detectada.](#2-indice-de-imagenes)**  
->
-> [![Imagen 7: resultados con anomalía](img/imagen7.png)](#2-indice-de-imagenes)
->
-> *Pie de imagen: comparativa donde Bellman-Ford detecta el ciclo y Dijkstra entrega un valor erróneo o infinito.*
+![Vista de una prueba de mayor tamaño](img/imagen8.png)
 
-#### [7.5 Pruebas de estrés (modo masivo)](#1-indice-general)
-Cuando el número de nodos es superior a 20 o la densidad es muy alta, el sistema entra en **modo stress**. El lienzo se oculta para optimizar recursos y se enfoca exclusivamente en la precisión de las métricas de tiempo y memoria. El límite máximo es de 10 millones de nodos.
+El campo admite hasta diez millones de nodos. La memoria disponible limita el tamaño que puedes procesar. Empieza con una densidad baja y aumenta la cantidad de nodos por etapas. Duplicar los nodos con la misma densidad puede acercar el número de conexiones al cuádruple.
 
-<div id="img8"></div>
-> **[Imagen 8: modo stress con lienzo oculto.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 8: modo stress](img/imagen8.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: interfaz optimizada para el procesamiento de grandes volúmenes de datos sin la tabla de adyacencia y el grafo.*
-> 
-> **Nota técnica (modo paciencia):** en situaciones de estrés masivo, si el usuario inyecta un ciclo negativo, el sistema activa un "límite de paciencia" (500,000 iteraciones) para garantizar que la aplicación siempre retorne el control al usuario y no se bloquee el sistema operativo.
+## Interpretar las mediciones
 
-#### [7.6 Comparativa y análisis de resultados](#1-indice-general)
-Tras la ejecución, los velocímetros indican el tiempo en milisegundos. Generalmente, Dijkstra mostrará una ventaja significativa en tiempo, mientras que Bellman-Ford será el único en reportar correctamente la presencia de ciclos negativos.
+**Tiempo.** El programa mide la llamada al algoritmo con `time.perf_counter()` y presenta la duración en milisegundos. Una diferencia pequeña en una sola ejecución puede deberse a otras tareas del equipo. Compara varias ejecuciones antes de atribuirla al algoritmo.
 
-<div id="img9"></div>
-> **[Imagen 9: velocímetros de tiempo de ejecución.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 9: velocímetros](img/imagen9.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: indicadores radiales que permiten una comparación visual rápida de la velocidad.*
+![Tiempos de ejecución de ambos algoritmos](img/imagen9.png)
 
-<div id="img10"></div>
-> **[Imagen 10: comparativa de consumo de memoria física (RSS).](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 10: comparativa de memoria](img/imagen10.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: gráfico de barras que detalla el impacto en la memoria RAM del sistema operativo para cada algoritmo.*
+**Memoria.** La aplicación calcula la diferencia entre los máximos de memoria residente del proceso antes y después del cálculo. Si el máximo anterior no se supera, la diferencia puede ser cero aunque se haya usado memoria. Por debajo de 0.1, el programa sustituye esa diferencia ya convertida por una estimación de 0.05 KB por nodo.
 
-#### [7.7 Exportación de evidencia técnica](#1-indice-general)
-El botón "Reporte PDF" genera un documento formal que incluye todos los parámetros y resultados del experimento realizado.
+El cálculo divide el dato de `ru_maxrss` entre 1024. En macOS el valor original se expresa en bytes y en Linux ya viene en KiB. Por ese motivo, evita comparar las cifras entre sistemas y toma la escala de memoria en Linux como una limitación de esta versión.
 
-<div id="img11"></div>
-> **[Imagen 11: guardado del reporte PDF.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 11: reporte PDF](img/imagen11.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: ventana emergente del sistema para guardar el reporte generado.*
+![Panel de comparación de memoria](img/imagen10.png)
 
-<div id="img12"></div>
-> **[Imagen 12: visualización del reporte PDF.](#2-indice-de-imagenes)**  
-> 
-> [![Imagen 12: visualización del reporte PDF](img/imagen12.png)](#2-indice-de-imagenes)
-> 
-> *Pie de imagen: visualización del reporte generado.*
+## Guardar y repetir la prueba
 
----
+Selecciona **Reporte PDF** y elige la carpeta de destino. Antes de cerrar la aplicación, abre el archivo y revisa que corresponda al caso que quieres conservar. El reporte contiene los resultados de la prueba. El manual se abre desde la pantalla de bienvenida.
 
-### [8. Gestión de estados de la interfaz](#1-indice-general)
+![Opción para exportar el reporte](img/imagen11.png)
 
-La interfaz utiliza un sistema de bloqueo para guiar al usuario:
+![Ejemplo de reporte en PDF](img/imagen12.png)
 
-1.  **Estado editable:** los campos de nodos y densidad están abiertos.
-2.  **Estado bloqueado:** una vez generado el grafo, los parámetros iniciales se congelan para permitir inyecciones controladas.
-3.  **Modificar:** desbloquea todo y reinicia la estructura del grafo.
-4.  **Limpiar:** solo elimina las inyecciones de pesos, manteniendo la estructura.
+Si detectas un dato equivocado después de confirmar, pulsa **Modificar**. Para empezar otro caso desde los resultados, usa **Nueva prueba**.
 
-<div id="img13"></div>
-> **[Imagen 13: ejemplo de transición de estados de la UI (bloqueado/editable).](#2-indice-de-imagenes)**  
->
-> [![Imagen 13: transición de estados](img/imagen13.png)](#2-indice-de-imagenes)
->
-> *Pie de imagen: bloqueo de ingreso de parámetros del grafo (nodos y densidad) tras su generación para evitar errores.*
+![Controles disponibles durante la prueba](img/imagen13.png)
 
----
+## Ejercicios de interpretación
 
-### [9. Resultados experimentales y análisis de escalabilidad](#1-indice-general)
+Las capturas corresponden a ejecuciones concretas. Las cifras varían con el equipo y con las conexiones generadas.
 
-Para cumplir con los estándares de optimización, se realizaron pruebas de desempeño en diferentes órdenes de magnitud. Las siguientes capturas demuestran la respuesta del sistema ante diversas densidades y tamaños de entrada.
+### Revisar una ruta a mano
 
-| Escala | Nodos | Contexto de aplicación | Comportamiento observado |
-| :--- | :--- | :--- | :--- |
-| **Micro** | 10 - 1000 | Estructuras discretas | Ejecución casi instantánea. Diferencia de milisegundos|
-| **Macro** | 1001 - 100,000 | Redes logísticas y mapas urbanos | Dijkstra domina en rapidez. Pero si hay ciclos Bellman-Ford los detecta más rápido que Dijkstra, consiguiendo mejores tiempos en ciertos casos.
-| **Stress** | 100,001 - 10,000,000+ | Big Data y análisis de redes masivas | Dijkstra domina por un gran margen mientras no haya conflictos con ciclos o una gran cantidad de valores negativos.
+Suma los pesos de una ruta visible. Si el costo calculado por el programa es menor, busca un desvío que explique la diferencia.
 
-#### [9.1 Escenario micro (auditoría visual)](#1-indice-general)
-<div id="img14"></div>
-> **[Imagen 14: resultados en escala pequeña (50 nodos).](#2-indice-de-imagenes)** 
->  
-> [![img/imagen14.png](img/imagen14.png)](#2-indice-de-imagenes) 
-> 
-> *Pie de imagen: en grafos pequeños, ambos algoritmos presentan una latencia cercana.*
-> 
-> **Nota técnica (sobrecarga de librerías):** en esta escala micro, Bellman-Ford (SPFA) puede reportar tiempos ligeramente menores a Dijkstra. Esto no se debe a la complejidad algorítmica, sino al *overhead* (sobrecosto) inicial de invocar las librerías especializadas de SciPy frente a un bucle ligero de Python. Esta tendencia se invierte drásticamente conforme aumenta el tamaño del grafo.
+![Prueba con un grafo pequeño](img/imagen14.png)
 
+### Comparar tamaños
 
+Mantén la densidad mientras cambias el número de nodos. Anota en qué punto deja de aparecer el dibujo y comprueba si ambos algoritmos siguen devolviendo la misma distancia.
 
-#### [9.2 Escenario macro (análisis de rutas complejas)](#1-indice-general)
-<div id="img15"></div>
-> **[Imagen 15: resultados en escala mediana (5000 nodos).](#2-indice-de-imagenes)**  
-> 
-> [![img/imagen15.png](img/imagen15.png)](#2-indice-de-imagenes)  
-> *Pie de imagen: la brecha de rendimiento comienza a ser visible; Dijkstra es notablemente más ágil.*
+![Comparación en una red de mayor tamaño](img/imagen15.png)
 
-#### [9.3 Escenario de stress (procesamiento masivo)](#1-indice-general)
-<div id="img16"></div>
-> **[Imagen 16: resultados en escala masiva (10 millones de nodos).](#2-indice-de-imagenes)**  
-> 
-> [![img/imagen16.png](img/imagen16.png)](#2-indice-de-imagenes) 
->  
-> *Pie de imagen: evidencia del alto rendimiento del motor híbrido procesando millones de datos en segundos, siendo Dijkstra notablemente más rápido, aunque consumiendo más recursos.*
+### Observar el uso de recursos
 
+Revisa el tiempo de cálculo al aumentar el tamaño del grafo. Si la memoria crece en proporción exacta al número de nodos, comprueba si la cifra coincide con la estimación descrita antes.
 
+![Mediciones de una prueba de carga](img/imagen16.png)
 
-#### [9.4 Escenario de anomalía (detección de ciclos y pesos negativos)](#1-indice-general)
+### Distinguir una arista negativa de un ciclo
 
-<div id="img17"></div>
-> **[Imagen 17: comportamiento ante pesos negativos.](#2-indice-de-imagenes)**  
-> 
-> [![img/imagen17.png](img/imagen17.png)](#2-indice-de-imagenes)
->   
-> *Pie de imagen: Caso de estudio con 10 millones de nodos y pesos negativos. Dijkstra pierde precisión inmediatamente, mientras que Bellman-Ford resuelve la ruta óptima al no existir ciclos que la invaliden.*
+Compara la distancia de la primera captura con el diagnóstico de la segunda. Si se informa de un ciclo negativo, determina qué nodos son alcanzables desde él antes de interpretar la distancia al destino.
 
-**Nota técnica (detección versus. detención):** este escenario revela una diferencia fundamental de diseño. Mientras que Dijkstra debe ser **detenido** mediante un límite de iteraciones para evitar bucles infinitos ante anomalías, Bellman-Ford (SPFA) es capaz de **diagnosticar** el problema. Matemáticamente, un ciclo negativo implica que la ruta mínima tiende a **−∞**; por lo tanto, el sistema reporta un valor infinito para indicar que no existe una solución finita estable, diferenciando este caso de una simple falta de conectividad.
+![Prueba con pesos negativos](img/imagen17.png)
 
-#### [9.5 Escenario de ciclo negativo (detección de anomalía crítica)](#1-indice-general)
-<div id="img18"></div>
-> **[Imagen 18: detección exitosa de un ciclo de costo infinito.](#2-indice-de-imagenes)**  
-> 
-> [![img/imagen18.png](img/imagen18.png)](#2-indice-de-imagenes)
->   
-> *Pie de imagen: caso de estudio con 50,000 nodos y ciclo negativo. Bellman-Ford (SPFA) es 99% más rápido y eficiente en memoria al diagnosticar y detener la ejecución instantáneamente, mientras que Dijkstra consume recursos masivos intentando resolver el bucle hasta ser detenido por el límite de seguridad.*
-
-#### [9.6 Resumen de interpretación técnica](#1-indice-general)
-
-Tras analizar los resultados en las diversas escalas, se concluye lo siguiente:
-
-1.  **Eficiencia versus sobrecarga:** en escalas **micro**, la implementación de Bellman-Ford (SPFA) es más eficiente debido a que no incurre en el *overhead* de inicialización de librerías científicas pesadas.
-2.  **Escalabilidad masiva:** en escalas de **stress** (millones de nodos), el motor de Dijkstra basado en C++ demuestra su superioridad algorítmica, procesando volúmenes masivos de datos en tiempos cortos.
-3.  **Compromiso (trade-off):** el benchmark evidencia que no existe un "mejor algoritmo absoluto", sino que la elección depende del contexto: velocidad (Dijkstra) versus manejo de pesos negativos (Bellman-Ford).
-
----
-
-### [10. Conclusión](#1-indice-general)
-
-El desarrollo de este software de benchmarking demuestra que la optimización no solo se trata de elegir el algoritmo más rápido en teoría (Dijkstra), sino aquel que garantiza la integridad de los resultados según la naturaleza de los datos. A través de las pruebas empíricas, se valida que el costo computacional adicional de la programación dinámica es una inversión necesaria en redes complejas donde pueden existir **subsidios de ruta** (pesos negativos) o ciclos de costo infinito. 
-
-Este proyecto cumple con los objetivos de la materia al evidenciar la capacidad de análisis crítico y construcción de software para la medición de desempeño computacional, entregando una herramienta capaz de distinguir entre la velocidad y la precisión necesaria en escenarios reales de logística, finanzas y Big Data.
+![Prueba con un ciclo negativo](img/imagen18.png)

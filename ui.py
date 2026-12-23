@@ -13,6 +13,7 @@ import os
 import multiprocessing
 import numpy as np
 from PIL import Image
+from pathlib import Path
 import markdown
 import webbrowser
 
@@ -40,7 +41,7 @@ class BenchmarkingUI(ctk.CTk):
     def __init__(self):
         super().__init__()
         
-        self.title("Plataforma de benchmarking: Dijkstra versus Bellman-Ford")
+        self.title("Plataforma de benchmarking: Dijkstra y Bellman-Ford")
         self.geometry("1100x950")
         self.configure(fg_color=BG_COLOR)
         
@@ -108,7 +109,7 @@ class BenchmarkingUI(ctk.CTk):
         
         self.header = ctk.CTkFrame(self.main_container, fg_color=PRIMARY_COLOR, height=80, corner_radius=0)
         self.header.pack(fill="x", side="top")
-        ctk.CTkLabel(self.header, text="Dijkstra versus Bellman-Ford", 
+        ctk.CTkLabel(self.header, text="Dijkstra y Bellman-Ford",
                      font=("Outfit", 28, "bold"), text_color="black").pack(pady=20)
         
         # --- DASHBOARD DE BIENVENIDA ---
@@ -140,8 +141,8 @@ class BenchmarkingUI(ctk.CTk):
             ctk.CTkLabel(inner, text=desc, font=(MAIN_FONT, 12), text_color="#64748B", justify="center", wraplength=400).pack(pady=(2, 0))
 
         create_feature_card(f_features, 0, 0, self.ico_chart_bar, "Visualización", "Auditoría gráfica interactiva y tablas de adyacencia para grafos pequeños.")
-        create_feature_card(f_features, 0, 1, self.ico_bolt,      "Modo stress",   "Optimización de alto rendimiento para análisis masivo de hasta 10 miiilones de nodos.")
-        create_feature_card(f_features, 1, 0, self.ico_link,      "Conectividad",  "Algoritmos que garantizan grafos 100% conexos.")
+        create_feature_card(f_features, 0, 1, self.ico_bolt,      "Modo stress",   "Pruebas con hasta 10 millones de nodos, según la memoria disponible.")
+        create_feature_card(f_features, 1, 0, self.ico_link,      "Conectividad",  "El generador incluye una ruta entre el origen y el destino.")
         create_feature_card(f_features, 1, 1, self.ico_flask,     "Inyectores",    "Pruebas de robustez mediante inserción de pesos negativos y ciclos.")
 
         f_footer = ctk.CTkFrame(f_welcome, fg_color="transparent")
@@ -901,377 +902,17 @@ class BenchmarkingUI(ctk.CTk):
         except: self.show_modal("Error", "Pesos inválidos")
 
     def acc_descargar_manual(self):
-        """Genera un archivo HTML a partir del Markdown y lo abre en el navegador con opción de PDF."""
+        """Actualiza la guía desde Markdown y la abre en el navegador."""
         try:
-            ruta_md = "Manual/Manual_Usuario.md"
-            if not os.path.exists(ruta_md):
-                self.show_modal("Error", "No se encontró el archivo Manual_Usuario.md")
-                return
-
-            with open(ruta_md, "r", encoding="utf-8") as f:
-                md_text = f.read()
-
-            # Separar la portada del resto (usando la primera regla horizontal ---) para centrarla
-            partes = md_text.split("---", 1)
-            if len(partes) > 1:
-                portada_md = partes[0]
-                resto_md = "---" + partes[1]
-                
-                portada_html = markdown.markdown(portada_md, extensions=['extra'])
-                resto_html = markdown.markdown(resto_md, extensions=['extra', 'toc', 'fenced_code'])
-                html_body = f'<div class="cover-page">{portada_html}</div>{resto_html}'
-            else:
-                html_body = markdown.markdown(md_text, extensions=['extra', 'toc', 'fenced_code'])
-
-            # Plantilla HTML con CSS profesional
-            full_html = f"""
-            <!DOCTYPE html>
-            <html lang="es">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Manual de Usuario - Benchmark</title>
-                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-                <style>
-                    :root {{
-                        --primary: #B39DDB;
-                        --secondary: #90CAF9;
-                        --text: #2c3e50;
-                        --bg: #f8f9fa;
-                    }}
-                    body {{
-                        font-family: Arial, sans-serif;
-                        font-size: 12pt;
-                        line-height: 1.6;
-                        color: var(--text);
-                        background: var(--bg);
-                        margin: 0;
-                        padding: 0;
-                        text-align: justify;
-                    }}
-                    .cover-page {{
-                        text-align: center;
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: center;
-                        align-items: center;
-                        break-after: page;
-                        page-break-after: always;
-                        padding: 20px;
-                        border: 3px double var(--primary);
-                        margin: 0;
-                        box-sizing: border-box;
-                    }}
-                    .cover-page h1 {{
-                        font-size: 20pt;
-                        color: var(--primary);
-                        margin: 10px 0;
-                        text-align: center !important;
-                    }}
-                    .cover-page p {{
-                        font-size: 11pt;
-                        margin: 4px 0;
-                        text-align: center !important;
-                    }}
-                    .cover-page strong {{
-                        display: inline;
-                    }}
-                    .cover-page ul {{
-                        display: inline-block;
-                        text-align: left;
-                        margin: 10px auto;
-                        padding-left: 20px;
-                    }}
-                    .cover-page li {{
-                        font-size: 11pt;
-                        margin-bottom: 2px;
-                        list-style-type: disc;
-                    }}
-                    /* Estilos profesionales para el Índice (TOC) */
-                    .toc-list {{
-                        list-style: none !important;
-                        padding: 0 !important;
-                    }}
-                    .toc-list li a {{
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: baseline;
-                        text-decoration: none;
-                        color: var(--text);
-                    }}
-                    .toc-list li a::after {{
-                        content: " ...........................................................................................................................................................................";
-                        flex: 1;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        margin: 0 10px;
-                        color: #ccc;
-                        order: 1;
-                    }}
-                    .toc-list li a span {{
-                        font-weight: bold;
-                        min-width: 20px;
-                        text-align: right;
-                        order: 2;
-                    }}
-                    .toc-list ul {{
-                        list-style: none !important;
-                        padding-left: 20px !important;
-                    }}
-                    /* Estilo para los enlaces de retorno al índice */
-                    h1 a, h2 a, h3 a, h4 a, blockquote a {{
-                        text-decoration: none !important;
-                        color: inherit !important;
-                        cursor: pointer;
-                        display: block; /* Forzar que cubra todo el espacio */
-                    }}
-                    blockquote a img {{
-                        border: none !important;
-                        outline: none !important;
-                        cursor: pointer;
-                    }}
-                    .navbar {{
-                        background: white;
-                        padding: 1rem 10%;
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                        position: sticky;
-                        top: 0;
-                        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-                        z-index: 1000;
-                    }}
-                    .container {{
-                        max-width: 900px;
-                        margin: 2rem auto;
-                        background: white;
-                        padding: 3rem;
-                        border-radius: 20px;
-                        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-                    }}
-                    .btn-print {{
-                        background: var(--primary);
-                        color: black;
-                        border: none;
-                        padding: 10px 20px;
-                        border-radius: 10px;
-                        font-weight: bold;
-                        cursor: pointer;
-                        transition: all 0.3s;
-                        display: flex;
-                        align-items: center;
-                        gap: 10px;
-                    }}
-                    .btn-print:hover {{
-                        background: var(--secondary);
-                        transform: translateY(-2px);
-                    }}
-                    h1, h2, h3 {{ color: #4527a0; text-align: left; }}
-                    p {{
-                        text-align: justify;
-                        text-justify: inter-word;
-                    }}
-                    table {{
-                        width: 90%;
-                        max-width: 800px;
-                        border-collapse: collapse;
-                        margin: 30px auto;
-                        background: #fff;
-                    }}
-                    th, td, td p, td span {{
-                        text-align: center !important;
-                    }}
-                    th {{
-                        padding: 12px;
-                        border: 1px solid #ddd;
-                        background: #f3f4f6;
-                        font-weight: bold;
-                    }}
-                    td {{
-                        padding: 12px;
-                        border: 1px solid #ddd;
-                    }}
-                    td p {{
-                        margin: 0;
-                    }}
-                    img {{
-                        max-width: 100%;
-                        height: auto;
-                        border-radius: 12px;
-                        display: block;
-                        margin: 20px auto;
-                        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-                    }}
-                    blockquote {{
-                        border-left: 5px solid var(--primary);
-                        background: #f3f0ff;
-                        padding: 15px;
-                        margin: 20px 0;
-                        font-style: italic;
-                        text-align: justify;
-                    }}
-                    ul, ol {{
-                        margin: 20px 0;
-                        padding-left: 30px;
-                        text-align: justify;
-                    }}
-                    li {{
-                        margin-bottom: 10px;
-                    }}
-                    pre {{
-                        background: #282c34;
-                        color: #abb2bf;
-                        padding: 15px;
-                        border-radius: 8px;
-                        overflow-x: auto;
-                        text-align: left !important;
-                        font-size: 10pt;
-                        margin: 15px 0;
-                        line-height: 1.4;
-                    }}
-                    code {{
-                        font-family: 'Courier New', Courier, monospace;
-                    }}
-                    @media print {{
-                        .navbar {{ display: none; }}
-                        .container {{ 
-                            box-shadow: none; 
-                            margin: 0; 
-                            padding: 0; 
-                            max-width: 100%; 
-                        }}
-                        body {{ 
-                            background: white; 
-                            font-size: 11pt;
-                        }}
-                        .container {{
-                            padding: 1cm;
-                        }}
-                        /* Ocultar separadores en impresión para evitar líneas y espacios extra */
-                        hr {{
-                            display: none;
-                        }}
-                        /* Evitar que los títulos se queden solos al final de la página */
-                        h1, h2, h3, h4 {{
-                            break-after: avoid;
-                            page-break-after: avoid;
-                            margin-top: 30px;
-                        }}
-                        /* Forzar salto de página en secciones de presentación */
-                        .page-break {{
-                            display: block;
-                            break-after: page !important;
-                            page-break-after: always !important;
-                            height: 0;
-                            margin: 0;
-                        }}
-                        #1-indice-general, 
-                        #2-indice-de-imagenes, 
-                        #3-introduccion,
-                        #4-marco-teorico-algoritmos-de-ruta-mas-corta {{
-                            break-before: page !important;
-                            page-break-before: always !important;
-                            margin-top: 0 !important;
-                        }}
-                        /* Evitar que elementos clave se corten a la mitad y permitir división de tablas */
-                        img, pre, blockquote {{
-                            break-inside: avoid !important;
-                            page-break-inside: avoid !important;
-                        }}
-                        table {{
-                            break-inside: auto !important;
-                        }}
-                        thead {{
-                            display: table-header-group;
-                        }}
-                        /* Regla general: Figuras y códigos no se dividen internamente */
-                        img, pre {{
-                            break-inside: avoid !important;
-                            page-break-inside: avoid !important;
-                        }}
-                        /* Las figuras (blockquote) pueden dividirse pero con títulos pegados */
-                        blockquote {{
-                            break-inside: auto !important;
-                            page-break-inside: auto !important;
-                            padding: 10px 15px !important;
-                            margin: 10px 0 !important;
-                        }}
-                        /* Soldadura universal: Título e Imagen siempre juntos */
-                        /* Soldadura universal: Título (p1) e Imagen (p2) siempre juntos */
-                        /* Usamos selector de ID para máxima prioridad en el navegador */
-                        [id^="img"] + blockquote p:nth-of-type(1) {{
-                            break-after: avoid-page !important;
-                            page-break-after: avoid-page !important;
-                            margin-bottom: 0 !important;
-                        }}
-                        [id^="img"] + blockquote p:nth-of-type(2) {{
-                            break-before: avoid-page !important;
-                            page-break-before: avoid-page !important;
-                            margin-top: 0 !important;
-                        }}
-                        /* El pie de imagen (p3) sí tiene permiso de saltar */
-                        [id^="img"] + blockquote p:nth-of-type(3) {{
-                            break-before: auto !important;
-                            page-break-before: auto !important;
-                        }}
-                        blockquote strong {{
-                            display: inline;
-                        }}
-                        p, ul, ol {{
-                            margin: 8px 0 !important;
-                        }}
-                        pre {{
-                            background: #282c34 !important;
-                            color: #abb2bf !important;
-                            -webkit-print-color-adjust: exact;
-                            print-color-adjust: exact;
-                            padding: 15px;
-                            border-radius: 8px;
-                        }}
-                        img {{
-                            max-width: 70% !important;
-                            height: auto;
-                            display: block;
-                            margin: 15px auto !important;
-                            break-inside: avoid !important;
-                            break-before: avoid !important;
-                        }}
-                        .cover-page img {{
-                            max-width: 100% !important;
-                            margin-bottom: 20px !important;
-                        }}
-                        /* Asegurar que las tablas ocupen el ancho disponible */
-                        table {{
-                            width: 100% !important;
-                        }}
-                        tr {{
-                            break-inside: avoid;
-                        }}
-                    }}
-                </style>
-            </head>
-            <body>
-                <div class="navbar">
-                    <div style="font-weight: bold; color: var(--primary);">Benchmarking Software</div>
-                    <button class="btn-print" onclick="window.print()">
-                        <i class="fas fa-file-pdf"></i> Guardar como PDF
-                    </button>
-                </div>
-                <div class="container">
-                    {html_body}
-                </div>
-            </body>
-            </html>
-            """
-
-            ruta_html = "Manual/Manual_Usuario.html"
-            with open(ruta_html, "w", encoding="utf-8") as f:
-                f.write(full_html)
-
-            webbrowser.open("file://" + os.path.abspath(ruta_html))
-
-        except Exception as e:
-            self.show_modal("Error", f"No se pudo generar el manual: {{str(e)}}")
+            carpeta = Path(__file__).resolve().parent / "Manual"
+            fuente = (carpeta / "Manual_Usuario.md").read_text(encoding="utf-8")
+            plantilla = (carpeta / "plantilla.html").read_text(encoding="utf-8")
+            contenido = markdown.markdown(fuente, extensions=["extra"])
+            salida = carpeta / "Manual_Usuario.html"
+            salida.write_text(plantilla.replace("<!-- manual -->", contenido), encoding="utf-8")
+            webbrowser.open(salida.as_uri())
+        except OSError as error:
+            self.show_modal("Error", f"No se pudo abrir el manual: {error}")
 
     def acc_ejecutar_benchmark(self):
         source = str(self.entry_source.get()).split()[0]

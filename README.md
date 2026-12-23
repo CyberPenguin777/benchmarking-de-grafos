@@ -6,10 +6,10 @@
 
 ## Ejecución local
 
-Usa Python 3 con Tkinter. Desde la raíz del proyecto ejecuta lo siguiente.
+Usa Python 3 con Tkinter en Linux o macOS. La medición de memoria utiliza el módulo `resource`. Desde la raíz del proyecto ejecuta lo siguiente.
 
 ```bash
-python3 -m pip install customtkinter scipy numpy matplotlib Pillow reportlab
+python3 -m pip install customtkinter scipy numpy matplotlib Pillow reportlab networkx Markdown
 python3 ui.py
 ```
 
