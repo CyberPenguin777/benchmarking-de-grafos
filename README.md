@@ -19,4 +19,6 @@ Empieza con una red pequeña y pesos positivos. Ejecuta ambos algoritmos sobre e
 
 Dijkstra requiere pesos no negativos. Si incorporas una arista negativa, la comparación de rendimiento pierde sentido cuando los algoritmos devuelven distancias distintas.
 
-[Manual de uso](Manual/Manual_Usuario.md) · Lenguajes y Autómatas II, unidad de optimización
+[Manual de uso](Manual/Manual_Usuario.md)
+
+Lenguajes y Autómatas II, unidad de optimización
